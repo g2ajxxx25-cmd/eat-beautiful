@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EAT BEAUTIFUL® オンラインサロン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+JP:wght@300;400&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* ─── ROOT ──────────────────────────────── */
+:root {
+  --cream:     #F8F5EF;
+  --cream2:    #F2EDE3;
+  --beige:     #E6DDD0;
+  --beige2:    #D6CBBC;
+  --sage:      #8A9E8C;
+  --sage-lt:   #C2D2C4;
+  --sage-dk:   #5C7060;
+  --warm-dk:   #3A3028;
+  --warm-md:   #6B5F52;
+  --warm-lt:   #9E8E7E;
+  --gold:      #B89B6A;
+  --gold-lt:   #D3BB91;
+  --white:     #FFFFFF;
+  --serif-jp:  'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+  --sans-jp:   'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --serif-en:  'Cormorant Garamond', Georgia, serif;
+  --w: 390px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #2a2a2a; }
+
+body {
+  width: var(--w);
+  margin: 0 auto;
+  background: var(--cream);
+  color: var(--warm-dk);
+  font-family: var(--sans-jp);
+  font-weight: 300;
+  line-height: 1.9;
+  font-size: 14px;
+}
+
+/* ─── UTILITY ───────────────────────────── */
+.serif { font-family: var(--serif-jp); }
+.en    { font-family: var(--serif-en); }
+
+.sec-eyebrow {
+  font-family: var(--serif-en);
+  font-size: 10px; letter-spacing: 0.3em;
+  color: var(--sage); font-style: italic;
+  display: block; margin-bottom: 12px;
+  text-transform: lowercase;
+}
+.gold-line {
+  width: 32px; height: 1px;
+  background: var(--gold);
+  margin-bottom: 14px;
+}
+.gold-line-c { margin: 0 auto 14px; }
+
+.draft-tag {
+  font-size: 9px; font-family: var(--sans-jp); font-weight: 400;
+  background: #f0e4be; color: #8a6a2a;
+  border: 1px solid #d4bc90;
+  padding: 1px 5px; border-radius: 2px;
+  margin-left: 4px; vertical-align: middle;
+}
+
+/* ─── PHOTO PLACEHOLDER ─────────────────── */
+.ph {
+  width: 100%;
+  background: var(--beige);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px;
+  position: relative; overflow: hidden;
+}
+.ph-icon {
+  width: 28px; height: 28px;
+  border: 1px solid var(--warm-lt);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.ph-icon::after {
+  content: ''; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--warm-lt);
+}
+.ph-text {
+  font-size: 10px; font-family: var(--serif-en);
+  font-style: italic; color: var(--warm-lt);
+}
+
+/* ─── NAV ───────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(248,245,239,0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--beige);
+  padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-family: var(--serif-en);
+  font-size: 11px; letter-spacing: 0.2em;
+  color: var(--warm-dk);
+}
+.nav-brand span { color: var(--sage-dk); }
+.nav-btn {
+  font-size: 10px; letter-spacing: 0.12em;
+  color: var(--warm-dk);
+  border: 1px solid var(--warm-dk);
+  padding: 6px 14px;
+  background: none; cursor: pointer;
+  font-family: var(--sans-jp);
+}
+
+/* ─── AD FV (header-less) ────────────────── */
+.ad-fv-outer {
+  border: 2px dashed var(--beige2);
+  margin-bottom: 0;
+}
+.ad-fv-label-bar {
+  background: var(--warm-dk);
+  color: var(--cream);
+  font-size: 10px; letter-spacing: 0.2em;
+  font-family: var(--serif-en); font-style: italic;
+  text-align: center; padding: 7px 0;
+}
+.ad-img-wrap { position: relative; }
+.ad-img-main { width: 100%; height: 460px; }
+.ad-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 35%, rgba(45,36,28,0.62) 100%);
+}
+.ad-overlay-text {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 32px 24px 26px;
+}
+.ad-brand-en {
+  font-family: var(--serif-en);
+  font-size: 10px; letter-spacing: 0.3em;
+  color: rgba(248,245,239,0.7);
+  display: block; margin-bottom: 10px;
+}
+.ad-copy-main {
+  font-family: var(--serif-jp);
+  font-size: 21px; font-weight: 300;
+  color: var(--white);
+  line-height: 1.72; letter-spacing: 0.05em;
+  margin-bottom: 18px;
+}
+.ad-copy-main em { font-style: normal; color: var(--sage-lt); }
+.ad-price-row {
+  display: flex; align-items: baseline; gap: 4px;
+  margin-bottom: 18px;
+}
+.ad-price-num {
+  font-family: var(--serif-en);
+  font-size: 36px; font-weight: 300;
+  color: var(--white); letter-spacing: -0.02em; line-height: 1;
+}
+.ad-price-unit { font-size: 11px; color: rgba(248,245,239,0.65); }
+.btn-ad {
+  display: block; width: 100%;
+  padding: 15px;
+  background: var(--white);
+  color: var(--warm-dk);
+  font-size: 13px; letter-spacing: 0.14em;
+  font-family: var(--sans-jp);
+  text-align: center; cursor: pointer;
+  border: none;
+}
+.ad-sub-note {
+  font-size: 10px; color: rgba(248,245,239,0.5);
+  text-align: center; margin-top: 8px;
+  line-height: 1.6;
+}
+
+/* ─── SECTION SEP ───────────────────────── */
+.sec-sep {
+  display: flex; align-items: center; gap: 12px;
+  padding: 18px 24px;
+  background: var(--cream2);
+  border-top: 1px solid var(--beige);
+  border-bottom: 1px solid var(--beige);
+}
+.sec-sep-line { flex: 1; height: 1px; background: var(--beige2); }
+.sec-sep-text {
+  font-family: var(--serif-en);
+  font-size: 10px; letter-spacing: 0.25em;
+  color: var(--warm-lt); font-style: italic;
+  white-space: nowrap;
+}
+
+/* ─── S1 HERO ───────────────────────────── */
+#s1 { background: var(--cream); }
+
+.hero-img-wrap { position: relative; }
+.hero-img-main {
+  width: 100%; height: 420px;
+}
+.hero-img-deco {
+  position: absolute;
+  top: 20px; right: 16px;
+  width: 100px; height: 100px;
+  border: 1px solid var(--sage-lt);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-tag-float {
+  position: absolute;
+  bottom: 20px; left: 16px;
+  background: var(--white);
+  padding: 12px 16px;
+  border-left: 3px solid var(--sage);
+}
+.hero-tag-num {
+  font-family: var(--serif-en);
+  font-size: 20px; font-weight: 300;
+  color: var(--sage-dk); line-height: 1;
+}
+.hero-tag-num span { font-size: 11px; }
+.hero-tag-label { font-size: 10px; color: var(--warm-lt); margin-top: 2px; }
+
+.hero-text { padding: 36px 24px 40px; }
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--serif-en);
+  font-size: 10px; letter-spacing: 0.3em;
+  color: var(--sage-dk);
+  margin-bottom: 20px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 24px; height: 1px;
+  background: var(--sage-dk);
+}
+
+.hero-main {
+  font-family: var(--serif-jp);
+  font-size: 22px; font-weight: 300;
+  line-height: 1.75; letter-spacing: 0.05em;
+  color: var(--warm-dk);
+  margin-bottom: 20px;
+}
+.hero-main em { font-style: normal; color: var(--sage-dk); }
+
+.hero-sub {
+  font-size: 12px; color: var(--warm-md);
+  line-height: 2;
+  border-left: 2px solid var(--sage-lt);
+  padding-left: 14px;
+  margin-bottom: 28px;
+}
+
+.hero-price-block { margin-bottom: 24px; }
+.hero-price-row {
+  display: flex; align-items: baseline; gap: 4px;
+  margin-bottom: 6px;
+}
+.hero-price-num {
+  font-family: var(--serif-en);
+  font-size: 40px; font-weight: 300;
+  color: var(--warm-dk); letter-spacing: -0.02em; line-height: 1;
+}
+.hero-price-unit { font-size: 11px; color: var(--warm-lt); }
+.hero-annual-badge {
+  display: inline-block;
+  font-size: 10px; color: var(--sage-dk);
+  border: 1px solid var(--sage-lt);
+  padding: 3px 10px;
+}
+
+.btn-sp-main {
+  display: block; width: 100%;
+  padding: 15px;
+  background: var(--warm-dk);
+  color: var(--cream);
+  font-size: 13px; letter-spacing: 0.14em;
+  font-family: var(--sans-jp);
+  text-align: center; cursor: pointer;
+  border: none;
+}
+
+/* ─── DIVIDER ───────────────────────────── */
+.div-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--beige) 30%, var(--beige) 70%, transparent);
+}
+
+/* ─── S2 EMPATHY ─────────────────────────── */
+#s2 { padding: 56px 24px; }
+
+.s2-heading {
+  font-family: var(--serif-jp);
+  font-size: 19px; font-weight: 300;
+  line-height: 1.75; letter-spacing: 0.04em;
+  color: var(--warm-dk);
+  margin-bottom: 18px; text-align: center;
+}
+.s2-lead {
+  font-size: 12px; color: var(--warm-md);
+  line-height: 2.1; text-align: center;
+  margin-bottom: 32px;
+}
+.s2-lead strong { color: var(--sage-dk); font-weight: 400; }
+
+.empathy-list { display: flex; flex-direction: column; gap: 10px; }
+.empathy-item {
+  padding: 16px 18px;
+  background: var(--white);
+  border: 1px solid var(--beige);
+  border-left: 3px solid var(--sage-lt);
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.empathy-num {
+  font-family: var(--serif-en);
+  font-size: 10px; color: var(--sage);
+  font-style: italic; letter-spacing: 0.1em;
+  flex-shrink: 0; padding-top: 3px;
+}
+.empathy-text { font-size: 12px; color: var(--warm-md); line-height: 1.8; }
+
+.s2-coda {
+  margin-top: 32px;
+  padding: 24px 20px;
+  background: var(--cream2);
+  border: 1px solid var(--beige);
+  text-align: center;
+}
+.s2-coda-text {
+  font-family: var(--serif-jp);
+  font-size: 14px; font-weight: 300;
+  color: var(--warm-dk); line-height: 1.85;
+}
+.s2-coda-text em {
+  font-style: normal; color: var(--sage-dk);
+  border-bottom: 1px solid var(--sage-lt);
+  padding-bottom: 1px;
+}
+
+/* ─── S3 CONCEPT ─────────────────────────── */
+#s3 { background: var(--cream2); padding: 56px 0 0; }
+
+.s3-img { width: 100%; height: 300px; }
+.s3-text { padding: 40px 24px 56px; }
+
+.s3-title {
+  font-family: var(--serif-jp);
+  font-size: 19px; font-weight: 300;
+  line-height: 1.75; letter-spacing: 0.04em;
+  color: var(--warm-dk); margin-bottom: 20px;
+}
+.s3-title em { font-style: normal; color: var(--sage-dk); }
+
+.s3-body {
+  font-size: 12px; color: var(--warm-md);
+  line-height: 2.1; margin-bottom: 28px;
+}
+
+.feature-list { display: flex; flex-direction: column; gap: 8px; }
+.feature-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 14px;
+  background: var(--white);
+  border: 1px solid var(--beige);
+}
+.f-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%; background: var(--sage);
+  margin-top: 8px; flex-shrink: 0;
+}
+.f-title { font-size: 12px; font-weight: 400; color: var(--warm-dk); margin-bottom: 2px; }
+.f-desc  { font-size: 11px; color: var(--warm-lt); line-height: 1.7; }
+
+/* ─── S4 VALUE ──────────────────────────── */
+#s4 { padding: 56px 24px; }
+
+.s4-header { text-align: center; margin-bottom: 32px; }
+.s4-title {
+  font-family: var(--serif-jp);
+  font-size: 19px; font-weight: 300;
+  color: var(--warm-dk); line-height: 1.75;
+  margin-bottom: 10px;
+}
+.s4-lead { font-size: 12px; color: var(--warm-md); line-height: 1.9; }
+
+.content-cards { display: flex; flex-direction: column; gap: 1px; background: var(--beige); border: 1px solid var(--beige); margin-bottom: 24px; }
+.content-card {
+  background: var(--white);
+  padding: 20px 20px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.cc-num {
+  font-family: var(--serif-en);
+  font-size: 10px; color: var(--sage);
+  font-style: italic; letter-spacing: 0.1em;
+  flex-shrink: 0; padding-top: 4px;
+  min-width: 20px;
+}
+.cc-body {}
+.cc-name {
+  font-family: var(--serif-jp);
+  font-size: 14px; font-weight: 300;
+  color: var(--warm-dk); margin-bottom: 4px; line-height: 1.5;
+}
+.cc-desc { font-size: 11px; color: var(--warm-md); line-height: 1.8; }
+.cc-benefit {
+  font-size: 10px; color: var(--sage-dk);
+  margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid var(--beige);
+}
+
+.annual-card {
+  background: var(--cream2);
+  border: 1px solid var(--gold-lt);
+  padding: 24px 20px;
+}
+.annual-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.annual-badge {
+  font-family: var(--serif-en);
+  font-size: 9px; letter-spacing: 0.18em;
+  color: var(--gold);
+  border: 1px solid var(--gold-lt);
+  padding: 3px 10px; white-space: nowrap;
+}
+.annual-title {
+  font-family: var(--serif-jp);
+  font-size: 13px; font-weight: 300;
+  color: var(--warm-dk); line-height: 1.5;
+}
+.annual-items { display: flex; flex-direction: column; gap: 6px; }
+.annual-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 11px; color: var(--warm-md); line-height: 1.7;
+}
+.annual-item::before {
+  content: '◆';
+  font-size: 7px; color: var(--gold);
+  flex-shrink: 0; margin-top: 5px;
+}
+
+/* ─── S5 TRUST ──────────────────────────── */
+#s5 { background: var(--warm-dk); padding: 56px 24px; color: var(--cream); }
+
+.s5-header { text-align: center; margin-bottom: 36px; }
+.s5-eyebrow {
+  font-family: var(--serif-en);
+  font-size: 10px; letter-spacing: 0.3em;
+  color: var(--sage-lt); font-style: italic;
+  display: block; margin-bottom: 12px;
+}
+.s5-title {
+  font-family: var(--serif-jp);
+  font-size: 18px; font-weight: 300;
+  color: var(--cream); line-height: 1.75;
+}
+
+.profile-img-wrap { position: relative; margin-bottom: 28px; }
+.profile-img {
+  width: 100%; height: 360px;
+  background: rgba(255,255,255,0.06);
+}
+.profile-img-deco {
+  position: absolute;
+  top: -12px; right: -12px;
+  width: 80px; height: 80px;
+  border: 1px solid rgba(194,210,196,0.3);
+  border-radius: 50%;
+}
+
+.profile-name-en {
+  font-family: var(--serif-en);
+  font-size: 11px; letter-spacing: 0.22em;
+  color: var(--sage-lt); display: block;
+  margin-bottom: 4px;
+}
+.profile-name-jp {
+  font-family: var(--serif-jp);
+  font-size: 26px; font-weight: 300;
+  color: var(--cream); letter-spacing: 0.08em;
+  margin-bottom: 4px; line-height: 1.2;
+}
+.profile-role { font-size: 10px; color: var(--warm-lt); letter-spacing: 0.1em; margin-bottom: 24px; }
+
+.stats-row {
+  display: flex; gap: 0;
+  border: 1px solid rgba(255,255,255,0.12);
+  margin-bottom: 24px;
+}
+.stat-item {
+  flex: 1; padding: 16px 12px; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: var(--serif-en);
+  font-size: 26px; font-weight: 300;
+  color: var(--cream); line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-num span { font-size: 12px; }
+.stat-label { font-size: 10px; color: var(--warm-lt); margin-top: 4px; line-height: 1.5; }
+
+.profile-bio {
+  font-size: 12px; color: rgba(248,245,239,0.7);
+  line-height: 2.1; margin-bottom: 20px;
+}
+
+.cred-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 40px; }
+.cred-tag {
+  font-size: 10px; color: var(--sage-lt);
+  border: 1px solid rgba(138,158,140,0.35);
+  padding: 3px 10px; line-height: 1.5;
+}
+
+/* PRICE */
+.price-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin-bottom: 36px;
+}
+.price-title {
+  font-family: var(--serif-jp);
+  font-size: 16px; font-weight: 300;
+  color: var(--cream); text-align: center;
+  margin-bottom: 20px;
+}
+
+.price-monthly {
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 24px 20px;
+  margin-bottom: 12px;
+}
+.price-annual {
+  border: 1px solid var(--gold-lt);
+  padding: 24px 20px;
+  background: rgba(184,155,106,0.07);
+  position: relative;
+}
+.price-annual-badge {
+  position: absolute; top: -1px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--serif-en);
+  font-size: 9px; letter-spacing: 0.2em;
+  color: var(--warm-dk);
+  background: var(--gold-lt);
+  padding: 3px 16px; white-space: nowrap;
+}
+
+.price-plan-label { font-size: 10px; color: var(--warm-lt); letter-spacing: 0.1em; margin-bottom: 10px; }
+.price-amount {
+  font-family: var(--serif-en);
+  font-size: 44px; font-weight: 300;
+  color: var(--cream); line-height: 1;
+  letter-spacing: -0.02em;
+}
+.price-amount.gold { color: var(--gold-lt); }
+.price-unit { font-size: 12px; color: var(--warm-lt); margin-left: 2px; }
+.price-saving {
+  display: inline-block; margin-top: 8px;
+  font-size: 10px; color: var(--gold-lt);
+  border: 1px solid rgba(184,155,106,0.4);
+  padding: 2px 8px;
+}
+.price-note { font-size: 11px; color: rgba(248,245,239,0.55); margin-top: 10px; line-height: 1.7; }
+.price-draft-note { font-size: 9px; color: rgba(184,155,106,0.6); margin-top: 4px; }
+
+.btn-lt {
+  display: block; width: 100%;
+  padding: 14px; text-align: center;
+  background: transparent; color: var(--cream);
+  border: 1px solid rgba(255,255,255,0.5);
+  font-size: 12px; letter-spacing: 0.1em;
+  font-family: var(--sans-jp); cursor: pointer;
+  margin-top: 10px;
+}
+.btn-gold {
+  display: block; width: 100%;
+  padding: 15px; text-align: center;
+  background: var(--gold); color: var(--white);
+  border: none;
+  font-size: 12px; letter-spacing: 0.1em;
+  font-family: var(--sans-jp); cursor: pointer;
+  margin-top: 10px;
+}
+.cta-note {
+  font-size: 10px; color: var(--warm-lt);
+  text-align: center; margin-top: 10px; line-height: 1.7;
+}
+
+/* ─── S6 FAQ ─────────────────────────────── */
+#s6 { padding: 56px 24px; }
+
+.s6-header { text-align: center; margin-bottom: 32px; }
+.s6-title {
+  font-family: var(--serif-jp);
+  font-size: 18px; font-weight: 300;
+  color: var(--warm-dk); line-height: 1.75;
+}
+
+.faq-list {}
+.faq-item {
+  border-top: 1px solid var(--beige);
+  padding: 18px 0;
+  cursor: pointer;
+}
+.faq-item:last-of-type { border-bottom: 1px solid var(--beige); }
+.faq-q {
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.faq-q-mark {
+  font-family: var(--serif-en);
+  font-size: 16px; color: var(--sage);
+  font-style: italic; flex-shrink: 0; line-height: 1.3;
+}
+.faq-q-text { font-size: 13px; color: var(--warm-dk); flex: 1; line-height: 1.7; }
+.faq-toggle {
+  font-size: 18px; color: var(--warm-lt);
+  flex-shrink: 0; line-height: 1.2;
+  transition: transform 0.25s;
+}
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+.faq-a {
+  font-size: 12px; color: var(--warm-md);
+  line-height: 2; padding-top: 10px;
+  padding-left: 26px; display: none;
+}
+.faq-item.open .faq-a { display: block; }
+
+.flow-block {
+  margin-top: 40px;
+  padding: 28px 20px;
+  background: var(--cream2);
+  border: 1px solid var(--beige);
+}
+.flow-title {
+  font-family: var(--serif-jp);
+  font-size: 14px; font-weight: 300;
+  color: var(--warm-dk); text-align: center;
+  margin-bottom: 24px;
+}
+.flow-steps {
+  display: flex; align-items: flex-start;
+  justify-content: center; gap: 0;
+}
+.flow-step { flex: 1; text-align: center; position: relative; }
+.flow-step:not(:last-child)::after {
+  content: '→';
+  position: absolute; right: -6px; top: 8px;
+  color: var(--sage-lt); font-size: 12px;
+}
+.flow-step-n {
+  font-family: var(--serif-en);
+  font-size: 9px; color: var(--sage);
+  font-style: italic; display: block; margin-bottom: 5px;
+}
+.flow-step-t {
+  font-size: 10px; color: var(--warm-dk); line-height: 1.6;
+}
+
+.final-cta {
+  margin-top: 40px;
+  padding: 36px 20px;
+  background: var(--cream2);
+  border: 1px solid var(--beige);
+  text-align: center;
+}
+.final-cta-h {
+  font-family: var(--serif-jp);
+  font-size: 16px; font-weight: 300;
+  color: var(--warm-dk); margin-bottom: 8px;
+  line-height: 1.75;
+}
+.final-cta-s {
+  font-size: 11px; color: var(--warm-lt);
+  line-height: 1.9; margin-bottom: 20px;
+}
+.btn-final-dk {
+  display: block; width: 100%;
+  padding: 15px;
+  background: var(--warm-dk); color: var(--cream);
+  font-size: 13px; letter-spacing: 0.14em;
+  font-family: var(--sans-jp); cursor: pointer;
+  border: none;
+}
+.final-note { font-size: 10px; color: var(--warm-lt); margin-top: 10px; line-height: 1.8; }
+
+/* ─── THEME INLINE (S4 card 01) ─────────── */
+.content-card-theme { flex-direction: column; gap: 0; padding: 0; }
+.cc-head-row {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 20px 20px 16px;
+}
+.theme-inline {
+  border-top: 1px solid var(--beige);
+  padding: 14px 20px 18px;
+  background: var(--cream2);
+}
+.theme-inline-label {
+  font-size: 9px; letter-spacing: 0.28em;
+  color: var(--sage); font-style: italic;
+  display: block; margin-bottom: 10px;
+}
+.theme-pills { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.theme-pill {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 8px 12px;
+  background: var(--white);
+  border: 1px solid var(--beige);
+  border-left: 2px solid var(--sage-lt);
+}
+.tpill-cat {
+  font-size: 9px; letter-spacing: 0.06em;
+  color: var(--sage-dk); white-space: nowrap;
+  flex-shrink: 0; min-width: 62px;
+}
+.tpill-name {
+  font-size: 12px; color: var(--warm-dk);
+  font-family: var(--serif-jp); font-weight: 300;
+  line-height: 1.55;
+}
+.theme-inline-note { font-size: 10px; color: var(--warm-lt); line-height: 1.7; }
+/* ─── FOOTER ─────────────────────────────── */
+footer {
+  padding: 24px 20px;
+  border-top: 1px solid var(--beige);
+  text-align: center;
+  background: var(--cream);
+}
+.footer-brand {
+  font-family: var(--serif-en);
+  font-size: 11px; letter-spacing: 0.2em;
+  color: var(--warm-lt);
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     広告用 FV（ヘッダーなし）
+     ════════════════════════════════════════ -->
+<div class="ad-fv-outer">
+  <div class="ad-fv-label-bar">— AD version / header-less FV —</div>
+
+  <div class="ad-img-wrap">
+    <div class="ph ad-img-main">
+      <div class="ph-icon"></div>
+      <div class="ph-text">里美さんのメイン写真</div>
+    </div>
+    <div class="ad-overlay"></div>
+    <div class="ad-overlay-text">
+      <span class="ad-brand-en en">EAT BEAUTIFUL® Online Salon</span>
+      <h2 class="ad-copy-main serif">
+        お金の不安が整理され、<br>
+        食と身体の軸ができ、<br>
+        <em>自分らしい選択ができる私へ。</em>
+      </h2>
+      <div class="ad-price-row">
+        <span class="ad-price-num en">2,500</span>
+        <span class="ad-price-unit">円 / 月〜</span>
+      </div>
+      <button class="btn-ad">入会する</button>
+      <div class="ad-sub-note">年一括プランあり（特典付き）<span class="draft-tag">仮</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     LP版（ヘッダーあり）ここから
+     ════════════════════════════════════════ -->
+<div class="sec-sep">
+  <div class="sec-sep-line"></div>
+  <span class="sec-sep-text">LP version ↓</span>
+  <div class="sec-sep-line"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand en">EAT BEAUTIFUL<span>®</span></div>
+  <button class="nav-btn" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})">入会する</button>
+</nav>
+
+<!-- ─── S1 HERO ─────────────────────────── -->
+<section id="s1">
+
+  <div class="hero-img-wrap">
+    <div class="ph hero-img-main">
+      <div class="ph-icon"></div>
+      <div class="ph-text">里美さんのメイン写真</div>
+    </div>
+    <div class="hero-img-deco"></div>
+    <div class="hero-tag-float">
+      <div class="hero-tag-num en">30<span>期</span></div>
+      <div class="hero-tag-label">口コミで毎期満席</div>
+    </div>
+  </div>
+
+  <div class="hero-text">
+    <div class="hero-eyebrow en">Online Salon</div>
+
+    <h1 class="hero-main serif">
+      お金の不安が整理され、<br>
+      食と身体の軸ができ、<br>
+      <em>自分らしい選択ができる私へ。</em>
+    </h1>
+
+    <p class="hero-sub">
+      経済・投資・食・ホルモン・生き方を、<br>
+      NYホリスティックの視点で。<br>
+      白石里美が毎月届ける、参加負担ゼロのサロン。
+    </p>
+
+    <div class="hero-price-block">
+      <div class="hero-price-row">
+        <span class="hero-price-num en">2,500</span>
+        <span class="hero-price-unit">円 / 月〜</span>
+      </div>
+      <div class="hero-annual-badge">年一括プランあり（特典付き）<span class="draft-tag">仮</span></div>
+    </div>
+
+    <button class="btn-sp-main">入会する</button>
+  </div>
+
+</section>
+
+<div class="div-line"></div>
+
+<!-- ─── S2 EMPATHY ─────────────────────────── -->
+<section id="s2">
+  <span class="sec-eyebrow">before you start</span>
+  <div class="gold-line gold-line-c"></div>
+
+  <h2 class="s2-heading serif">
+    情報は溢れているのに、<br>なぜか自分の中に<br>積み上がらない。
+  </h2>
+
+  <p class="s2-lead">
+    SNSで気になる投稿を保存しても、どこか断片的。<br>
+    重いコミュニティには疲れた。<br>
+    でも一人で学び続けるのも限界がある。<br>
+    それはあなたの意志が弱いのではなく、<br>
+    <strong>受け取り方の設計がなかっただけ。</strong>
+  </p>
+
+  <div class="empathy-list">
+    <div class="empathy-item">
+      <span class="empathy-num en">01</span>
+      <p class="empathy-text">SNSの情報は断片的で、自分に必要な視点がなかなか整理されない</p>
+    </div>
+    <div class="empathy-item">
+      <span class="empathy-num en">02</span>
+      <p class="empathy-text">重いコミュニティや発言義務のある場には、気づかず疲れてしまう</p>
+    </div>
+    <div class="empathy-item">
+      <span class="empathy-num en">03</span>
+      <p class="empathy-text">経済・投資・健康を学びたいが、信頼できる情報源に出会えない</p>
+    </div>
+    <div class="empathy-item">
+      <span class="empathy-num en">04</span>
+      <p class="empathy-text">学び始めても、継続的に触れ続けるための仕組みがなく、自然と遠のいてしまう</p>
+    </div>
+  </div>
+
+  <div class="s2-coda">
+    <p class="s2-coda-text serif">
+      必要なのは、<em>信頼できる人から、<br>定期的に、無理なく<br>受け取れる設計</em>だった。
+    </p>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ─── S3 CONCEPT ─────────────────────────── -->
+<section id="s3">
+  <div class="ph s3-img">
+    <div class="ph-icon"></div>
+    <div class="ph-text">サロンイメージ写真</div>
+  </div>
+
+  <div class="s3-text">
+    <span class="sec-eyebrow">the concept</span>
+    <div class="gold-line"></div>
+
+    <h2 class="s3-title serif">
+      「交流の場」ではなく、<br>
+      必要な視点に、<em>無理なく<br>
+      継続的に触れ続けられる場</em>。
+    </h2>
+
+    <p class="s3-body">
+      NY在住18年、ホリスティックヘルスを学んだ白石里美が、経済・投資・食・身体・生き方を横断する視点を毎月届けます。能動的に発言しなくていい。忙しい月があっても取り戻せる。ただ受け取るだけでも、あなたの日常は少しずつ変わっていきます。
+    </p>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="f-dot"></div>
+        <div>
+          <div class="f-title">参加圧ゼロ</div>
+          <div class="f-desc">発言・交流の義務なし。受け取るだけで完結します</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="f-dot"></div>
+        <div>
+          <div class="f-title">会員ページでいつでも見返せる</div>
+          <div class="f-desc">専用ページに全コンテンツが蓄積。忙しい月も追いつけます</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="f-dot"></div>
+        <div>
+          <div class="f-title">LINE / メールで届く</div>
+          <div class="f-desc">テーマ・ライブ・コラム・質問募集が自動的に届きます</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="f-dot"></div>
+        <div>
+          <div class="f-title">横断的なテーマ設計</div>
+          <div class="f-desc">経済・投資・食・ホルモン・生き方を一貫した視点で</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ─── S4 VALUE ──────────────────────────── -->
+<section id="s4">
+  <div class="s4-header">
+    <span class="sec-eyebrow">what you receive</span>
+    <div class="gold-line gold-line-c"></div>
+    <h2 class="s4-title serif">毎月、あなたの日常に届くもの。</h2>
+    <p class="s4-lead">テーマ・ライブ・コラム・質問回答が連動して、視点と判断力を少しずつ育てていきます。</p>
+  </div>
+
+  <!-- テーマ例 -->
+
+  <div class="content-cards">
+    <div class="content-card content-card-theme">
+      <div class="cc-head-row">
+        <span class="cc-num en">01</span>
+        <div class="cc-body">
+          <div class="cc-name serif">毎月のテーマ設定</div>
+          <div class="cc-desc">月ごとに里美さんが定めるテーマが、今意識を向けるべき方向を整理してくれます。</div>
+          <div class="cc-benefit">→ 視点が散らばらず、積み上がる</div>
+        </div>
+      </div>
+      <div class="theme-inline">
+        <div class="theme-inline-label en">theme examples <span class="draft-tag" style="font-family:var(--sans-jp);">仮</span></div>
+        <div class="theme-pills">
+          <div class="theme-pill">
+            <span class="tpill-cat">経済・投資</span>
+            <span class="tpill-name">投資を始める前の思考と感情の整理</span>
+          </div>
+          <div class="theme-pill">
+            <span class="tpill-cat">食・身体</span>
+            <span class="tpill-name">血糖値と感情の意外な関係</span>
+          </div>
+          <div class="theme-pill">
+            <span class="tpill-cat">ホルモン</span>
+            <span class="tpill-name">ホルモンと食のリズムをつくる</span>
+          </div>
+          <div class="theme-pill">
+            <span class="tpill-cat">お金・生き方</span>
+            <span class="tpill-name">お金の器を広げる考え方</span>
+          </div>
+          <div class="theme-pill">
+            <span class="tpill-cat">自分軸</span>
+            <span class="tpill-name">比べない自分軸の作り方</span>
+          </div>
+          <div class="theme-pill">
+            <span class="tpill-cat">身体・習慣</span>
+            <span class="tpill-name">疲れにくい身体の日常的な整え方</span>
+          </div>
+        </div>
+        <div class="theme-inline-note">テーマは月ごとに里美さんが設定します</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <span class="cc-num en">02</span>
+      <div class="cc-body">
+        <div class="cc-name serif">月1 YouTubeライブ</div>
+        <div class="cc-desc">里美さんの言葉を温度感のあるリアルタイムで。アーカイブあり。</div>
+        <div class="cc-benefit">→ 理解が深まり、腑に落ちる</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <span class="cc-num en">03</span>
+      <div class="cc-body">
+        <div class="cc-name serif">コラム配信</div>
+        <div class="cc-desc">経済・投資・食・ホルモン・生き方の視点が日常に積み上がります。</div>
+        <div class="cc-benefit">→ 知識ではなく、視点が育つ</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <span class="cc-num en">04</span>
+      <div class="cc-body">
+        <div class="cc-name serif">一問一答 / 質問回答</div>
+        <div class="cc-desc">毎月の質問募集から、ライブ内で回答。一方通行で終わりません。</div>
+        <div class="cc-benefit">→ 自分事として受け取れる</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <span class="cc-num en">05</span>
+      <div class="cc-body">
+        <div class="cc-name serif">ゲスト登場回</div>
+        <div class="cc-desc">各分野のゲストが登場し、視点が多角的に広がります。</div>
+        <div class="cc-benefit">→ 世界が広がる</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <span class="cc-num en">06</span>
+      <div class="cc-body">
+        <div class="cc-name serif">全アーカイブ閲覧</div>
+        <div class="cc-desc">全てのコンテンツがいつでも見返せます。資産として蓄積されます。</div>
+        <div class="cc-benefit">→ 忙しくても取り戻せる</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <span class="cc-num en">07</span>
+      <div class="cc-body">
+        <div class="cc-name serif">年1回リアルイベント</div>
+        <div class="cc-desc">パーティー・ランチ会。継続参加の楽しみと特別感が生まれます。</div>
+        <div class="cc-benefit">→ 続けるほど深まる</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="annual-card">
+    <div class="annual-header">
+      <span class="annual-badge en">Annual Only</span>
+      <div class="annual-title serif">年一括プラン 追加特典<span class="draft-tag">仮</span></div>
+    </div>
+    <div class="annual-items">
+      <div class="annual-item">少人数オンライン茶話会（年1回）</div>
+      <div class="annual-item">過去アーカイブ全コンテンツ即時解放</div>
+      <div class="annual-item">限定レシピ集 PDF（非売品）</div>
+      <div class="annual-item">優先質問枠（毎月1回）</div>
+    </div>
+  </div>
+</section>
+
+<div class="div-line"></div>
+
+<!-- ─── S5 TRUST + PRICE ───────────────────── -->
+<section id="s5">
+
+  <div class="s5-header">
+    <span class="s5-eyebrow en">who delivers this</span>
+    <div class="gold-line gold-line-c" style="background:var(--gold-lt);"></div>
+    <h2 class="s5-title serif">この視点を届けるのは、誰か。</h2>
+  </div>
+
+  <div class="profile-img-wrap">
+    <div class="ph profile-img">
+      <div class="ph-icon" style="border-color:rgba(255,255,255,0.35);">
+        <div style="width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.45);"></div>
+      </div>
+      <div class="ph-text" style="color:rgba(255,255,255,0.4);">里美さんの写真</div>
+    </div>
+    <div class="profile-img-deco"></div>
+  </div>
+
+  <span class="profile-name-en en">Satomi Shiraishi</span>
+  <div class="profile-name-jp serif">白石 里美</div>
+  <div class="profile-role">EAT BEAUTIFUL® 代表 ／ S&Y LIVING LLC</div>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-num en">200<span>+</span></div>
+      <div class="stat-label">個別指導<br>実績</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num en">30<span>期</span></div>
+      <div class="stat-label">口コミで<br>毎期満席</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num en">18<span>年</span></div>
+      <div class="stat-label">NY<br>在住</div>
+    </div>
+  </div>
+
+  <p class="profile-bio">
+    大学卒業後、不動産鑑定士として投資コンサルティング会社に勤務。2006年にNYへ渡り、世界最大の栄養学校 Institute for Integrative Nutrition にてホリスティックヘルスを学ぶ。血液検査に基づく個別食事指導で血糖値とホルモンバランスを整えるオリジナルメソッド『NY発 EAT BEAUTIFUL®』を開発。著書『自分を知るプラクティス』（大和書房）。NY在住18年、二児の母。
+  </p>
+
+  <div class="cred-list">
+    <span class="cred-tag">不動産鑑定士</span>
+    <span class="cred-tag">IIN卒業（NYホリスティック栄養）</span>
+    <span class="cred-tag">著書：大和書房</span>
+    <span class="cred-tag">S&Y LIVING LLC 代表</span>
+    <span class="cred-tag">NY在住 / 二児の母</span>
+  </div>
+
+  <div class="price-divider"></div>
+  <h3 class="price-title serif">参加プランを選ぶ</h3>
+
+  <div class="price-monthly">
+    <div class="price-plan-label">月額プラン</div>
+    <div>
+      <span class="price-amount en">2,500</span>
+      <span class="price-unit">円 / 月</span>
+    </div>
+    <div class="price-note">いつでも退会可能。まず試してみたい方に。</div>
+  </div>
+
+  <div class="price-annual">
+    <div class="price-annual-badge en">Recommended</div>
+    <div class="price-plan-label" style="color:var(--gold-lt);">年一括プラン<span class="draft-tag">仮</span></div>
+    <div>
+      <span class="price-amount gold en">25,000</span>
+      <span class="price-unit" style="color:var(--gold-lt);">円 / 年</span>
+    </div>
+    <div class="price-saving">月換算 約2,083円・2ヶ月分お得</div>
+    <div class="price-note">追加特典4点付き。続けるほど得になる設計。</div>
+    <div class="price-draft-note">※ 金額は仮。確定後に差し替えてください</div>
+  </div>
+
+  <button class="btn-gold" style="margin-top:16px;">入会する</button>
+  <div class="cta-note">月額 / 年一括は次の画面で選択できます<br>決済後すぐに会員ページへアクセスできます</div>
+
+</section>
+
+<div class="div-line"></div>
+
+<!-- ─── S6 FAQ + CTA ──────────────────────── -->
+<section id="s6">
+  <div class="s6-header">
+    <span class="sec-eyebrow">frequently asked</span>
+    <div class="gold-line gold-line-c"></div>
+    <h2 class="s6-title serif">よくあるご質問</h2>
+  </div>
+
+  <div class="faq-list">
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-mark en">Q</span>
+        <span class="faq-q-text">ライブに参加できない月があっても大丈夫ですか？</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">アーカイブでいつでもご視聴いただけます。忙しい月があっても取り戻せる設計です。</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-mark en">Q</span>
+        <span class="faq-q-text">投資や経済の知識がなくても参加できますか？</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">専門知識は不要です。日常の視点・判断力を整えることを目的にお届けしています。</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-mark en">Q</span>
+        <span class="faq-q-text">交流が苦手でも大丈夫ですか？</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">発言・交流の義務は一切ありません。受け取るだけで完結します。</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-mark en">Q</span>
+        <span class="faq-q-text">どのくらい能動的に参加する必要がありますか？</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">見るだけ・読むだけで十分です。質問は毎月の募集フォームから任意で送れます。</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-mark en">Q</span>
+        <span class="faq-q-text">途中退会はできますか？</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">月額プランはいつでも退会可能です。年一括プランは期間内の返金には対応しておりません。</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-mark en">Q</span>
+        <span class="faq-q-text">年一括の特典はいつ受け取れますか？<span class="draft-tag">仮</span></span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">入会後すぐに受け取れる特典（過去アーカイブ全解放・限定PDF）と、年間を通じて受け取れる特典（茶話会・優先質問枠）があります。</div>
+    </div>
+    <div class="faq-item" onclick="this.classList.toggle('open')">
+      <div class="faq-q">
+        <span class="faq-q-mark en">Q</span>
+        <span class="faq-q-text">質問はどのように送れますか？</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">毎月の質問募集フォームから送付できます。質問回答ライブの中でお答えします。</div>
+    </div>
+  </div>
+
+  <div class="flow-block">
+    <div class="flow-title serif">入会後の流れ</div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <span class="flow-step-n en">01</span>
+        <div class="flow-step-t">決済<br>完了</div>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-n en">02</span>
+        <div class="flow-step-t">会員<br>ページ</div>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-n en">03</span>
+        <div class="flow-step-t">LINE/<br>メール</div>
+      </div>
+      <div class="flow-step">
+        <span class="flow-step-n en">04</span>
+        <div class="flow-step-t">受信<br>スタート</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="final-cta">
+    <h3 class="final-cta-h serif">今日から、受け取ることをはじめる。</h3>
+    <p class="final-cta-s">
+      月額2,500円〜。いつでも退会可能。<br>
+      決済後すぐに会員ページへアクセスできます。
+    </p>
+    <button class="btn-final-dk">入会する</button>
+    <div class="final-note">月額 / 年一括は次の画面で選択できます<br>年一括プランの金額は確定後に更新します</div>
+  </div>
+
+</section>
+
+<footer>
+  <div class="footer-brand">EAT BEAUTIFUL® Online Salon</div>
+</footer>
+
+</body>
+</html>
